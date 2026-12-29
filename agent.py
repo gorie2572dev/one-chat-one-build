@@ -94,8 +94,9 @@ class LopAgent(BaseAgent):
         ]
 
         invalid_tool_calls = 0
+        length_continuations = 0
         try:
-            for _ in range(24):
+            for _ in range(48):
                 request_options: dict[str, Any] = {
                     "model": model,
                     "messages": messages,
@@ -126,6 +127,22 @@ class LopAgent(BaseAgent):
                 )
                 messages.append(message.model_dump(exclude_none=True))
 
+                if not message.tool_calls and response.choices[0].finish_reason == "length":
+                    length_continuations += 1
+                    if length_continuations > 3:
+                        raise RuntimeError(
+                            "Model exceeded the response length limit three times in a row."
+                        )
+                    messages.append(
+                        {
+                            "role": "user",
+                            "content": (
+                                "Your previous response ended at the output limit. Continue the "
+                                "task using concise reasoning and exec_task commands."
+                            ),
+                        }
+                    )
+                    continue
                 if not message.tool_calls:
                     break
                 for call in message.tool_calls:
