@@ -1,0 +1,65 @@
+{
+  "description": "Workspace lifecycle and command policy hooks for 1chat1build.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/session_start.py",
+            "statusMessage": "Loading VNPT workspace rules"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/pre_tool_use.py",
+            "statusMessage": "Checking command policy"
+          }
+        ]
+      },
+      {
+        "matcher": "apply_patch|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/pre_tool_use.py",
+            "statusMessage": "Checking file policy"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "apply_patch|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/post_edit.py",
+            "statusMessage": "Formatting and linting Python edits",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .codex/hooks/stop_check.py",
+            "statusMessage": "Checking workspace changes",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
+
