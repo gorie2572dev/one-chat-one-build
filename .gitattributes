@@ -1,0 +1,7 @@
+# Giữ nguyên từng byte (không đổi LF/CRLF) để tránh lệch CHECKSUMS.json của starter kit
+kit/tasks/** -text
+kit/track2.json -text
+kit/CHECKSUMS.json -text
+kit/IMAGES.txt -text
+kit/RELEASE -text
+kit/track2/** text eol=lf

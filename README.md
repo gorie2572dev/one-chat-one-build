@@ -2,26 +2,33 @@
 
 Agent import path: `agent:LopAgent`.
 
+This repository now bundles:
+- The team harness at the repo root (`agent.py`, `pyproject.toml`, guardrails/hooks)
+- A clean copy of the `public-100` starter kit in `kit/` (without `.env.team`, `.venv*`, or `jobs/`)
+- Environment template at `kit/.env.team.example` (no real API key)
+
+> Xem hướng dẫn đầy đủ từng bước bằng tiếng Việt tại [HUONG_DAN_CHAY.md](HUONG_DAN_CHAY.md).
+
 This is a first runnable scaffold. It sends the task instruction to the configured VNPT model, supports one `exec_task` tool, and writes response IDs/content to `trajectory.json` after every model response. Extend the tool layer for file transfer and screen interaction before using it on the full public task set.
 
 ## Local setup
 
-Install the starter kit in its own directory as described in `kit/README.md`, then install this project into the same Python environment:
-
 ```bash
-cd "/Users/tien/VNPT AI/kit"
+cd kit
 python3 -m venv .venv
 . .venv/bin/activate
 pip install .
-pip install -e "/Users/tien/VNPT AI/1chat1build"
+pip install -e ..
+cp .env.team.example .env.team   # điền VNPTAI_API_KEY nhận riêng từ đội
+track2 doctor
 ```
 
-Keep the team key in the kit's `.env.team`. Never copy it into this workspace.
+Keep the team key in `kit/.env.team` (ignored by Git). Never commit it.
 
-Example task command from the kit directory:
+Example task command from the `kit/` directory:
 
 ```bash
-export PYTHONPATH="/Users/tien/VNPT AI/1chat1build${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$(dirname "$PWD")${PYTHONPATH:+:$PYTHONPATH}"
 track2 run -p tasks/examples/d2.tra-nhieu-ma.s0004 \
   --agent-import-path agent:LopAgent
 ```

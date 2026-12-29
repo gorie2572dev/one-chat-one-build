@@ -27,7 +27,8 @@ files = [
     str(path)
     for path in root.rglob("*.py")
     if not any(
-        part == ".git" or part.startswith(".venv") or part == "__pycache__" for part in path.parts
+        part == ".git" or part == "kit" or part.startswith(".venv") or part == "__pycache__"
+        for part in path.parts
     )
 ]
 if files:
